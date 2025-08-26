@@ -1,62 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+:root {
+    --primary-color: #3498db;
+    --secondary-color: #2ecc71;
+    --background-color: #f2f2f2;
+    --text-color: #333;
+    --board-bg: #c2c2c2;
+    --cell-bg: #d9d9d9;
+    --cell-revealed-bg: #f2f2f2;
+    --mine-color: #e74c3c;
+    --flag-color: var(--primary-color);
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    text-align: center;
+}
+
 .container {
     display: flex;
     flex-direction: column;
     align-items: center;
-  }
-  
-  h1 {
-    margin: 20px;
+    margin-top: 2rem;
+}
+
+.header {
+    background-color: white;
+    padding: 1rem 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+}
+
+h1 {
+    margin: 0;
     font-size: 2.5rem;
-  }
-  
-  #board {
+    color: var(--primary-color);
+}
+
+.info {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    width: 404px;
-    height: 404px;
-    background-color: #c2c2c2;
+    justify-content: space-between;
+    width: 200px;
+    margin-top: 1rem;
+    font-size: 1.2rem;
+}
+
+#board {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 2px;
+    background-color: var(--board-bg);
     border: 2px solid #7a7a7a;
     padding: 2px;
-  }
-  
-  button {
+}
+
+button {
     width: 36px;
     height: 36px;
-    margin: 2px;
     font-size: 1.5rem;
-    background-color: #d9d9d9;
+    background-color: var(--cell-bg);
     border: none;
     cursor: pointer;
     outline: none;
     text-align: center;
     line-height: 1.2;
     box-sizing: border-box;
-   }
-  
-  button:hover {
-   background-color: #bfbfbf;
-  }
-  
-  button:active {
-    background-color: #a6a6a6;
-  }
-  
-  button.revealed {
-    background-color: #f2f2f2;
-  }
-  
-  button.mine {
-    background-color: red;
-  }
-  
-  button.flagged {
-    background-image: url(https://e7.pngegg.com/pngimages/986/74/png-clipart-red-flag-red-flag-red-flag-miscellaneous-angle-thumbnail.png);
-    background-size: cover;
-  }
-  button#reset {
-  background-color: #333;
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+button.revealed {
+    background-color: var(--cell-revealed-bg);
+    font-weight: 600;
+}
+
+button.mine {
+    background-color: var(--mine-color);
+    animation: shake 0.5s;
+}
+
+button.flagged::before {
+    content: '🚩';
+    font-size: 1.5rem;
+    animation: bounceIn 0.5s;
+}
+
+button#reset {
+    background-color: var(--primary-color);
     color: #fff;
     border: none;
     border-radius: 5px;
@@ -64,14 +100,43 @@
     margin-top: 20px;
     font-size: 1.2rem;
     cursor: pointer;
-    width: 60%;
+    width: auto;
     transition: all 0.2s ease;
     text-shadow: 1px 1px 1px #000;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  
-  button#reset:hover {
-    background-color: #555;
-  }
+}
+
+button#reset:hover {
+    background-color: #2980b9;
+    transform: translateY(-2px);
+}
+
+@keyframes shake {
+    0% { transform: translate(1px, 1px) rotate(0deg); }
+    10% { transform: translate(-1px, -2px) rotate(-1deg); }
+    20% { transform: translate(-3px, 0px) rotate(1deg); }
+    30% { transform: translate(3px, 2px) rotate(0deg); }
+    40% { transform: translate(1px, -1px) rotate(1deg); }
+    50% { transform: translate(-1px, 2px) rotate(-1deg); }
+    60% { transform: translate(-3px, 1px) rotate(0deg); }
+    70% { transform: translate(3px, 1px) rotate(-1deg); }
+    80% { transform: translate(-1px, -1px) rotate(1deg); }
+    90% { transform: translate(1px, 2px) rotate(0deg); }
+    100% { transform: translate(1px, -2px) rotate(-1deg); }
+}
+
+@keyframes bounceIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+    70% {
+        transform: scale(0.9);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
